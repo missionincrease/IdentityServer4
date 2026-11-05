@@ -44,7 +44,6 @@
     <PackageReference Update="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Update="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.23.0" />
     <PackageReference Update="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
-    <PackageReference Update="AutoMapper" Version="13.0.0" />
     
     <!--microsoft asp.net core -->
     <PackageReference Update="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="$(FrameworkVersion)" />
