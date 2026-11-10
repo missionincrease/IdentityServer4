@@ -2,9 +2,9 @@
 
   <PropertyGroup>
     <!-- Fixed versions so a rebuild always gives the same packages. Update deliberately. -->
-    <FrameworkVersion>10.0.14</FrameworkVersion>
-    <ExtensionsVersion>10.0.14</ExtensionsVersion>
-    <EntityFrameworkVersion>10.0.14</EntityFrameworkVersion>
+    <FrameworkVersion>10.0.15</FrameworkVersion>
+    <ExtensionsVersion>10.0.15</ExtensionsVersion>
+    <EntityFrameworkVersion>10.0.15</EntityFrameworkVersion>
     
     <!-- Unofficial fork: forked from official 4.1.2. 4.1.3 and 4.1.4 are .NET 10 upgrades, not upstream releases. -->
     <IdentityServerVersion>4.1.4-*</IdentityServerVersion>
