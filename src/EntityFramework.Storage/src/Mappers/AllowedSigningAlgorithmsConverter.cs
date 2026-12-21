@@ -5,17 +5,18 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using AutoMapper;
 
 namespace IdentityServer4.EntityFramework.Mappers
 {
-    class AllowedSigningAlgorithmsConverter : 
-        IValueConverter<ICollection<string>, string>,
-        IValueConverter<string, ICollection<string>>
+    /// <summary>
+    /// Converts the comma-separated signing algorithm column to and from a collection.
+    /// </summary>
+    internal static class AllowedSigningAlgorithmsConverter
     {
-        public static AllowedSigningAlgorithmsConverter Converter = new AllowedSigningAlgorithmsConverter();
-
-        public string Convert(ICollection<string> sourceMember, ResolutionContext context)
+        /// <summary>
+        /// Joins the algorithms with commas. Returns null for a null or empty collection.
+        /// </summary>
+        public static string Convert(ICollection<string> sourceMember)
         {
             if (sourceMember == null || !sourceMember.Any())
             {
@@ -24,7 +25,11 @@ namespace IdentityServer4.EntityFramework.Mappers
             return sourceMember.Aggregate((x, y) => $"{x},{y}");
         }
 
-        public ICollection<string> Convert(string sourceMember, ResolutionContext context)
+        /// <summary>
+        /// Trims the whole string, splits it on commas, and drops empty and duplicate entries.
+        /// Individual entries are not trimmed.
+        /// </summary>
+        public static ICollection<string> Convert(string sourceMember)
         {
             var list = new HashSet<string>();
             if (!String.IsNullOrWhiteSpace(sourceMember))
